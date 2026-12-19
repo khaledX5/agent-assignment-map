@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Assignment Map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main class="panel">
+  <header>
+    <h1>Agent Assignment Map</h1>
+    <p id="summary" class="summary" role="status"></p>
+  </header>
+
+  <section class="controls" aria-label="Data and rules">
+    <label class="button">Upload agents<input type="file" id="agents-file" accept=".csv,text/csv"></label>
+    <label class="button">Upload locations<input type="file" id="locations-file" accept=".csv,text/csv"></label>
+    <label class="limit">Max locations per agent
+      <input type="number" id="limit" min="1" max="999" value="5">
+    </label>
+  </section>
+  <p id="message" class="message" role="alert" hidden></p>
+
+  <section aria-labelledby="agents-title">
+    <h2 id="agents-title">Agents</h2>
+    <ul id="agents" class="agents"></ul>
+  </section>
+
+  <section aria-labelledby="locations-title">
+    <div class="section-head">
+      <h2 id="locations-title">Locations</h2>
+      <button type="button" id="reset" class="link" hidden>Undo manual changes</button>
+    </div>
+    <ul id="locations" class="locations"></ul>
+  </section>
+
+  <footer><button type="button" id="export" class="primary">Download assignments (CSV)</button></footer>
+</main>
+<div id="map" role="region" aria-label="Map of agents and locations"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>
